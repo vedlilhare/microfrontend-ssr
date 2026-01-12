@@ -1,15 +1,33 @@
-import { Product } from "./store";
+import { useEffect, useState } from "react";
 
-interface Props {
-  products: Product[];
+interface Product {
+  id: number;
+  name: string;
+  price: number;
 }
+export default function ProductPage() {
+  const [products, setProducts] = useState<Product[]>([]);
 
-export default function ProductPage({ products }: Props) {
+  useEffect(() => {
+    // simulate API / shared service
+    setProducts([
+      { id: 1, name: "Laptop", price: 1200 },
+      { id: 2, name: "Phone", price: 800 },
+      { id: 3, name: "Headphones", price: 300 }
+    ]);
+  }, []);
+
   return (
     <div style={{ padding: 40 }}>
       <h2>🛍 Products</h2>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: 20
+        }}
+      >
         {products.map(p => (
           <div key={p.id} style={cardStyle}>
             <h4>{p.name}</h4>

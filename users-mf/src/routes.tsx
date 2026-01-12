@@ -2,10 +2,10 @@ import { Routes, Route } from "react-router";
 import UserPage from "./UserPage";
 import { User } from "./store";
 
-export default function AppRoutes({ users }: { users: User[] }) {
+export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<UserPage users={users} />} />
+      <Route path="/" element= {<UserPage />} />
     </Routes>
   );
 }

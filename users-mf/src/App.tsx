@@ -17,16 +17,12 @@ export default function App({ url, users }: Props) {
       <body>
         <div id="root">
           <StaticRouter location={url}>
-            <AppRoutes users={users} />
+            <AppRoutes />
           </StaticRouter>
         </div>
 
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.__USERS__ = ${JSON.stringify(users)}`
-          }}
-        />
-
+           {/* 🔑 Standalone mode ONLY */}
+           <script type="module" src="/client.js"></script>
      
       </body>
     </html>

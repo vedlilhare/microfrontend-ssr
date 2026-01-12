@@ -1,3 +1,4 @@
+import ProductPage from "./ProductPage";
 import AppRoutes from "./routes";
 import { Product } from "./store";
 import { StaticRouter } from "react-router";
@@ -17,16 +18,13 @@ export default function App({ url, products }: Props) {
       <body>
         <div id="root">
           <StaticRouter location={url}>
-            <AppRoutes products={products} />
+            <AppRoutes />
           </StaticRouter>
         </div>
 
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.__PRODUCTS__ = ${JSON.stringify(products)}`
-          }}
-        />
-
+         {/* 🔑 Standalone mode ONLY */}
+         <script type="module" src="/client.js"></script>
+     
         
       </body>
     </html>

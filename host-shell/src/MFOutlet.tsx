@@ -17,11 +17,13 @@ export default function MFOutlet({ mf }: Props) {
 
     (async () => {
       if (mf === "products") {
+        (window as any).__MF_HOST__ = true;
         const mod = await import("http://localhost:4001/client.js");
         cleanup = mod.mount(container);
       }
 
       if (mf === "users") {
+        (window as any).__MF_HOST__ = true;
         const mod = await import("http://localhost:4002/client.js");
         cleanup = mod.mount(container);
       }
