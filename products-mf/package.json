@@ -1,0 +1,23 @@
+{
+  "name": "products-mf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "start": "node dist/server.cjs"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-router-dom": "^7.11.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.27.1",
+    "typescript": "^5.9.3"
+  }
+}
